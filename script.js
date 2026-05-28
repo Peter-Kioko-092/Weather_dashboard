@@ -14,10 +14,17 @@ async function getWeatherData(city) {
     const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${API_KEY}`;
     try {
         const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error("City entry could not be located.");
+        }
         const data = await response.json();
         displayCurrentWeather(data);
     } catch (error) {
-        console.error("Error fetching data:", error);
+        currentWeatherDiv.innerHTML = `
+            <div class="weather-card" style="border: 1px solid rgba(255,0,0,0.4)">
+                <p class="error">⚠️ Error: ${error.message}. Please check your spelling and try again.</p>
+            </div>
+        `;
     }
 }
 
