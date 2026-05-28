@@ -28,10 +28,14 @@ function displayCurrentWeather(data) {
         currentWeatherDiv.innerHTML = `<p class="error">Invalid data structure received.</p>`;
         return;
     }
-    
+
+    // Dynamically retrieve official weather condition icons
+    const iconUrl = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+
     currentWeatherDiv.innerHTML = `
         <div class="weather-card">
             <h2>${data.name}, ${data.sys.country}</h2>
+            <img src="${iconUrl}" alt="${data.weather[0].description}" class="weather-icon">
             <p class="temp">${Math.round(data.main.temp)}°C</p>
             <p class="desc">${data.weather[0].description}</p>
             <div class="details">
