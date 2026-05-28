@@ -44,7 +44,7 @@ input {
     padding: 0.75rem;
     border-radius: 8px;
     color: white;
-    width: 60%;
+    width: 80%;
 }
 
 input::placeholder {

@@ -1,4 +1,4 @@
-const API_KEY = process.env.API_KEY;
+const API_KEY = '';
 const searchBtn = document.getElementById('search-btn');
 const cityInput = document.getElementById('city-input');
 const currentWeatherDiv = document.getElementById('current-weather');
@@ -7,6 +7,16 @@ searchBtn.addEventListener('click', () => {
     const city = cityInput.value.trim();
     if (city) {
         getWeatherData(city);
+    }
+});
+
+// Allow pressing "Enter" to trigger the search
+cityInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        const city = cityInput.value.trim();
+        if (city) {
+            getWeatherData(city);
+        }
     }
 });
 
