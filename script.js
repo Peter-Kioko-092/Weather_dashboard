@@ -22,6 +22,13 @@ async function getWeatherData(city) {
 }
 
 function displayCurrentWeather(data) {
+
+    // Safety check to prevent undefined errors
+    if (!data || !data.weather || data.weather.length === 0) {
+        currentWeatherDiv.innerHTML = `<p class="error">Invalid data structure received.</p>`;
+        return;
+    }
+    
     currentWeatherDiv.innerHTML = `
         <div class="weather-card">
             <h2>${data.name}, ${data.sys.country}</h2>
