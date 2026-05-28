@@ -1,13 +1,14 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+:root {
+    --bg-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --text-color: #ffffff;
 }
 
 body {
-    background: #e0e8f5;
-    color: #333;
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     padding: 2rem;
@@ -18,47 +19,46 @@ body {
     width: 100%;
 }
 
-header {
+.weather-card,
+.forecast-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-color);
+    border-radius: 16px;
+    padding: 2rem;
     text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
     margin-bottom: 2rem;
 }
 
-.search-box {
-    margin-top: 1rem;
-    display: flex;
-    gap: 0.5rem;
-    justify-content: center;
+.forecast-card {
+    padding: 1rem;
+    margin-bottom: 0;
 }
 
 input {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     padding: 0.75rem;
-    border: 1px solid #ccc;
     border-radius: 8px;
+    color: white;
     width: 60%;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
 }
 
 button {
     padding: 0.75rem 1.5rem;
-    background: #4a90e2;
-    color: white;
+    background: #ffffff;
+    color: #1e3c72;
+    font-weight: bold;
     border: none;
     border-radius: 8px;
     cursor: pointer;
-}
-
-.weather-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
-.temp {
-    font-size: 3rem;
-    font-weight: bold;
-    color: #4a90e2;
 }
 
 .forecast-container {
@@ -68,10 +68,7 @@ button {
     margin-top: 1rem;
 }
 
-.forecast-card {
-    background: white;
-    padding: 1rem;
-    border-radius: 8px;
-    text-align: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+.temp {
+    font-size: 3.5rem;
+    color: white;
 }
