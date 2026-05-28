@@ -19,6 +19,8 @@ async function getWeatherData(city) {
         }
         const data = await response.json();
         displayCurrentWeather(data);
+        await fetchForecastData(city);
+
     } catch (error) {
         currentWeatherDiv.innerHTML = `
             <div class="weather-card" style="border: 1px solid rgba(255,0,0,0.4)">
@@ -51,4 +53,38 @@ function displayCurrentWeather(data) {
             </div>
         </div>
     `;
+}
+
+// fetchForecastData(city);
+
+async function fetchForecastData(city) {
+    const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&units=metric&appid=${API_KEY}`;
+    try {
+        const response = await fetch(forecastUrl);
+        const data = await response.json();
+        displayForecast(data);
+    } catch (err) {
+        console.error("Forecast fetch anomaly:", err);
+    }
+}
+
+function displayForecast(data) {
+    const container = document.getElementById('forecast-container');
+    container.innerHTML = '';
+
+    // Filter the array to extract one reading per day (every 24 hours / 8 slots)
+    const dailyData = data.list.filter((item, index) => index % 8 === 0).slice(0, 5);
+
+    dailyData.forEach(day => {
+        const date = new Date(day.dt * 1000).toLocaleDateString('en-US', { weekday: 'short' });
+        const icon = `https://openweathermap.org/img/wn/${day.weather[0].icon}.png`;
+
+        container.innerHTML += `
+            <div class="forecast-card">
+                <h3>${date}</h3>
+                <img src="${icon}" alt="forecast icon">
+                <p>${Math.round(day.main.temp)}°C</p>
+            </div>
+        `;
+    });
 }
